@@ -254,7 +254,7 @@ button:disabled{
   #name{font-size:18px;min-height:24px;}
   #market{margin-top:3px;}
   .search-links{margin-top:8px;}
-  .search-links a{min-height:40px;}
+  .search-links a{min-height:30px;}
   .market-select{margin-top:8px;padding:8px;}
   .market-title{margin-bottom:6px;}
   .market-option{padding:6px 2px;}
@@ -291,14 +291,10 @@ button:disabled{
 
 <section class="panel">
 
-  <div class="label" id="result-label">
-    あなたの引いた銘柄はこれ！
-  </div>
-
   <div id="code">????</div>
 
   <div id="name">
-    銘柄を引いてください
+    市場を選択して 一つ選ぶ をタップ！
   </div>
 
   <div id="market"></div>
@@ -306,26 +302,6 @@ button:disabled{
   <a id="yahoo-search" class="yahoo" target="_blank" rel="noopener noreferrer" hidden>Yahoo!JAPANで検索</a>
   <a id="google-search" class="google" target="_blank" rel="noopener noreferrer" hidden>Googleで検索</a>
 </div>
-
-</section>
-
-<!-- 市場選択チェックボックス -->
-
-<section class="market-select">
-  <div class="market-options">
-    <label class="market-option"><input type="checkbox" class="market-check" value="prime" checked>プライム</label>
-    <label class="market-option"><input type="checkbox" class="market-check" value="standard" checked>スタンダード</label>
-    <label class="market-option"><input type="checkbox" class="market-check" value="growth" checked>グロース</label>
-  </div>
-
-  <label class="market-option" style="margin-top:8px">
-  <input type="checkbox" id="benefit-only">
-  株主優待銘柄のみ
-</label>
-
-<div id="filter-status">
-    3市場すべて選択中
-  </div>
 
 </section>
 
@@ -364,8 +340,28 @@ button:disabled{
 <!-- 抽選ボタン -->
 
 <button id="draw" disabled>
-  🎲 抽選する
+  一つ選ぶ
 </button>
+
+<!-- 市場選択チェックボックス -->
+
+<section class="market-select">
+  <div class="market-options">
+    <label class="market-option"><input type="checkbox" class="market-check" value="prime" checked>プライム</label>
+    <label class="market-option"><input type="checkbox" class="market-check" value="standard" checked>スタンダード</label>
+    <label class="market-option"><input type="checkbox" class="market-check" value="growth" checked>グロース</label>
+  </div>
+
+  <label class="market-option" style="margin-top:8px">
+  <input type="checkbox" id="benefit-only">
+  株主優待銘柄のみ
+</label>
+
+<div id="filter-status">
+    3市場すべて選択中
+  </div>
+
+</section>
 
 <div class="info" id="status">
   銘柄データを読み込んでいます...
@@ -379,8 +375,6 @@ button:disabled{
 <script>
 
 let stocks=[];
-let currentStock=null;
-
 
 // JSONの市場・優待フラグで抽選対象を絞り込む
 function getFilteredStocks(){
@@ -405,7 +399,18 @@ function updateFilter(){
     (benefitOnly ? "株主優待銘柄のみ" : "全銘柄")+
     "（"+filtered.length.toLocaleString()+"銘柄）";
   document.getElementById("draw").disabled=filtered.length===0;
-  if(currentStock) renderStock(currentStock);
+  document.getElementById("code").textContent="????";
+  document.getElementById("name").textContent="市場を選択して 一つ選ぶ をタップ！";
+  document.getElementById("market").textContent="";
+  document.querySelectorAll(".search-links a").forEach(a=>{
+    a.hidden=true;
+    a.removeAttribute("href");
+  });
+  document.querySelectorAll(".site-links:not(.search-links) a").forEach(a=>{
+    a.classList.add("disabled");
+    a.setAttribute("aria-disabled","true");
+    a.href="#";
+  });
 }
 
 // 銘柄データ読み込み
@@ -500,14 +505,12 @@ document.getElementById("draw").addEventListener("click",()=>{
     Math.floor(Math.random()*filteredStocks.length)
   ];
 
-  currentStock=stock;
-  renderStock(stock);
-});
+  // 抽選結果表示
 
-// 抽選結果は条件変更時にも維持する
-function renderStock(stock){
   document.getElementById("result-label").style.display="block";
+
   document.getElementById("code").textContent=stock.code;
+
   document.getElementById("name").textContent=stock.name;
   const searchQuery=encodeURIComponent(String(stock.name));
   const yahooSearch=document.getElementById("yahoo-search");
@@ -516,10 +519,20 @@ function renderStock(stock){
   googleSearch.href="https://www.google.com/search?q="+searchQuery;
   yahooSearch.hidden=false;
   googleSearch.hidden=false;
-  document.getElementById("market").textContent=stock.market||"";
+
+  document.getElementById("market").textContent=
+    stock.market||"";
+
+  // 3サイトの個別銘柄ページを設定
+
   setStockLinks(stock.code);
-  document.getElementById("draw").textContent="🎲 もう一回引く";
-}
+
+  // ボタン表示変更
+
+  document.getElementById("draw").textContent=
+    "もう一回引く";
+
+});
 
 // 起動
 
