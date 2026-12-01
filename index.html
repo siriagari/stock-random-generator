@@ -173,7 +173,7 @@ h1{
 
 /* 下段の外部サイトボタンを大きくする */
 .site-links:not(.search-links) a{
-  min-height:100px;
+  min-height:76px;
   padding:12px 6px;
 }
 
@@ -236,7 +236,7 @@ button:disabled{
   }
 
   .site-links:not(.search-links) a{
-    min-height:88px;
+    min-height:68px;
   }
 
   .info{
@@ -254,14 +254,14 @@ button:disabled{
   #name{font-size:18px;min-height:24px;}
   #market{margin-top:3px;}
   .search-links{margin-top:8px;}
-  .search-links a{min-height:30px;}
+  .search-links a{min-height:40px;}
   .market-select{margin-top:8px;padding:8px;}
   .market-title{margin-bottom:6px;}
   .market-option{padding:6px 2px;}
   .market-select>label{margin-top:4px!important;}
   #filter-status{margin-top:5px;}
   .site-links:not(.search-links){margin-top:8px;gap:6px;}
-  .site-links:not(.search-links) a{min-height:72px;padding:5px 2px;}
+  .site-links:not(.search-links) a{min-height:48px;padding:5px 2px;}
   button{margin-top:8px;padding:12px;}
   .info{margin-top:6px;line-height:1.35;}
   #error:empty{display:none;}
@@ -271,7 +271,7 @@ button:disabled{
   h1{font-size:18px;}
   .panel{padding:7px;}
   .market-select{padding:5px;}
-  .site-links:not(.search-links) a{min-height:64px;}
+  .site-links:not(.search-links) a{min-height:42px;}
 }
 </style>
 </head>
@@ -291,10 +291,14 @@ button:disabled{
 
 <section class="panel">
 
+  <div class="label" id="result-label">
+    あなたの引いた銘柄はこれ！
+  </div>
+
   <div id="code">????</div>
 
   <div id="name">
-    市場を選択して 一つ選ぶ をタップ！
+    銘柄を引いてください
   </div>
 
   <div id="market"></div>
@@ -302,6 +306,26 @@ button:disabled{
   <a id="yahoo-search" class="yahoo" target="_blank" rel="noopener noreferrer" hidden>Yahoo!JAPANで検索</a>
   <a id="google-search" class="google" target="_blank" rel="noopener noreferrer" hidden>Googleで検索</a>
 </div>
+
+</section>
+
+<!-- 市場選択チェックボックス -->
+
+<section class="market-select">
+  <div class="market-options">
+    <label class="market-option"><input type="checkbox" class="market-check" value="prime" checked>プライム</label>
+    <label class="market-option"><input type="checkbox" class="market-check" value="standard" checked>スタンダード</label>
+    <label class="market-option"><input type="checkbox" class="market-check" value="growth" checked>グロース</label>
+  </div>
+
+  <label class="market-option" style="margin-top:8px">
+  <input type="checkbox" id="benefit-only">
+  株主優待銘柄のみ
+</label>
+
+<div id="filter-status">
+    3市場すべて選択中
+  </div>
 
 </section>
 
@@ -340,28 +364,8 @@ button:disabled{
 <!-- 抽選ボタン -->
 
 <button id="draw" disabled>
-  一つ選ぶ
+  🎲 抽選する
 </button>
-
-<!-- 市場選択チェックボックス -->
-
-<section class="market-select">
-  <div class="market-options">
-    <label class="market-option"><input type="checkbox" class="market-check" value="prime" checked>プライム</label>
-    <label class="market-option"><input type="checkbox" class="market-check" value="standard" checked>スタンダード</label>
-    <label class="market-option"><input type="checkbox" class="market-check" value="growth" checked>グロース</label>
-  </div>
-
-  <label class="market-option" style="margin-top:8px">
-  <input type="checkbox" id="benefit-only">
-  株主優待銘柄のみ
-</label>
-
-<div id="filter-status">
-    3市場すべて選択中
-  </div>
-
-</section>
 
 <div class="info" id="status">
   銘柄データを読み込んでいます...
@@ -369,7 +373,7 @@ button:disabled{
 
 <div id="error"></div>
 
-<div class="info" style="margin-top:4px">株主優待実施企業リストの出典: <a href="https://yutai-shirabe.com/download/index.html" target="_blank" rel="noopener noreferrer">優待しらべ</a>（2026年11月18日データ確認分。）</div>
+<div class="info" style="margin-top:4px">株主優待実施企業リストの出典: <a href="https://yutai-shirabe.com/download/index.html" target="_blank" rel="noopener noreferrer">優待しらべ</a></div>
 </main>
 
 <script>
@@ -502,6 +506,7 @@ document.getElementById("draw").addEventListener("click",()=>{
 
 // 抽選結果は条件変更時にも維持する
 function renderStock(stock){
+  document.getElementById("result-label").style.display="block";
   document.getElementById("code").textContent=stock.code;
   document.getElementById("name").textContent=stock.name;
   const searchQuery=encodeURIComponent(String(stock.name));
@@ -513,7 +518,7 @@ function renderStock(stock){
   googleSearch.hidden=false;
   document.getElementById("market").textContent=stock.market||"";
   setStockLinks(stock.code);
-  document.getElementById("draw").textContent="もう一回引く";
+  document.getElementById("draw").textContent="🎲 もう一回引く";
 }
 
 // 起動
