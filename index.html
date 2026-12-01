@@ -254,7 +254,7 @@ button:disabled{
   #name{font-size:18px;min-height:24px;}
   #market{margin-top:3px;}
   .search-links{margin-top:8px;}
-  .search-links a{min-height:40px;}
+  .search-links a{min-height:30px;}
   .market-select{margin-top:8px;padding:8px;}
   .market-title{margin-bottom:6px;}
   .market-option{padding:6px 2px;}
@@ -272,6 +272,31 @@ button:disabled{
   .panel{padding:7px;}
   .market-select{padding:5px;}
   .site-links:not(.search-links) a{min-height:64px;}
+}
+
+@media (max-width:600px) and (max-height:750px){
+ main{padding:4px 8px;}
+ header{margin-bottom:3px;}
+ h1{font-size:16px;line-height:1.1;}
+ .panel{padding:4px 6px;}
+ #code{font-size:23px;margin:0;}
+ #name{font-size:15px;min-height:18px;}
+ #market{margin-top:0;}
+ .search-links{margin-top:3px;}
+ .search-links a{min-height:28px;}
+ .market-select{margin-top:4px;padding:4px;}
+ .market-option{padding:3px 2px;}
+ #filter-status{margin-top:2px;}
+ .site-links:not(.search-links){margin-top:4px;gap:4px;}
+ .site-links:not(.search-links) a{min-height:38px;padding:2px 1px;}
+ button{margin-top:4px;padding:8px;}
+ .info{margin-top:3px;font-size:10px;line-height:1.15;}
+}
+
+@media (max-width:600px) and (max-height:750px){
+ .site-links:not(.search-links) a{min-height:54px;}
+ button{margin-top:14px;}
+ .market-select{margin-top:7px;}
 }
 </style>
 </head>
@@ -291,14 +316,10 @@ button:disabled{
 
 <section class="panel">
 
-  <div class="label" id="result-label">
-    あなたの引いた銘柄はこれ！
-  </div>
-
   <div id="code">????</div>
 
   <div id="name">
-    銘柄を引いてください
+    市場を選択して 一つ選ぶ をタップ！
   </div>
 
   <div id="market"></div>
@@ -306,26 +327,6 @@ button:disabled{
   <a id="yahoo-search" class="yahoo" target="_blank" rel="noopener noreferrer" hidden>Yahoo!JAPANで検索</a>
   <a id="google-search" class="google" target="_blank" rel="noopener noreferrer" hidden>Googleで検索</a>
 </div>
-
-</section>
-
-<!-- 市場選択チェックボックス -->
-
-<section class="market-select">
-  <div class="market-options">
-    <label class="market-option"><input type="checkbox" class="market-check" value="prime" checked>プライム</label>
-    <label class="market-option"><input type="checkbox" class="market-check" value="standard" checked>スタンダード</label>
-    <label class="market-option"><input type="checkbox" class="market-check" value="growth" checked>グロース</label>
-  </div>
-
-  <label class="market-option" style="margin-top:8px">
-  <input type="checkbox" id="benefit-only">
-  株主優待銘柄のみ
-</label>
-
-<div id="filter-status">
-    3市場すべて選択中
-  </div>
 
 </section>
 
@@ -364,8 +365,28 @@ button:disabled{
 <!-- 抽選ボタン -->
 
 <button id="draw" disabled>
-  🎲 抽選する
+  抽選する
 </button>
+
+<!-- 市場選択チェックボックス -->
+
+<section class="market-select">
+  <div class="market-options">
+    <label class="market-option"><input type="checkbox" class="market-check" value="prime" checked>プライム</label>
+    <label class="market-option"><input type="checkbox" class="market-check" value="standard" checked>スタンダード</label>
+    <label class="market-option"><input type="checkbox" class="market-check" value="growth" checked>グロース</label>
+  </div>
+
+  <label class="market-option" style="margin-top:8px">
+  <input type="checkbox" id="benefit-only">
+  株主優待銘柄のみ
+</label>
+
+<div id="filter-status">
+    3市場すべて選択中
+  </div>
+
+</section>
 
 <div class="info" id="status">
   銘柄データを読み込んでいます...
@@ -506,7 +527,6 @@ document.getElementById("draw").addEventListener("click",()=>{
 
 // 抽選結果は条件変更時にも維持する
 function renderStock(stock){
-  document.getElementById("result-label").style.display="block";
   document.getElementById("code").textContent=stock.code;
   document.getElementById("name").textContent=stock.name;
   const searchQuery=encodeURIComponent(String(stock.name));
@@ -518,7 +538,7 @@ function renderStock(stock){
   googleSearch.hidden=false;
   document.getElementById("market").textContent=stock.market||"";
   setStockLinks(stock.code);
-  document.getElementById("draw").textContent="🎲 もう一回引く";
+  document.getElementById("draw").textContent="もう一回引く";
 }
 
 // 起動
