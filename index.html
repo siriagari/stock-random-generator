@@ -388,10 +388,8 @@ function getFilteredStocks(){
 
 function updateFilter(){
   const filtered=getFilteredStocks();
-  const benefitOnly=document.getElementById("benefit-only").checked;
   document.getElementById("filter-status").textContent=
-    (benefitOnly ? "株主優待銘柄のみ" : "全銘柄")+
-    "（"+filtered.length.toLocaleString()+"銘柄）";
+    filtered.length.toLocaleString()+"銘柄から検索";
   // 市場や優待条件を変更しても、表示中の抽選結果とリンクはそのまま残す
   // 抽選ボタンは、現在の条件に該当する銘柄がある場合だけ有効にする
   document.getElementById("draw").disabled=filtered.length===0;
