@@ -4113,7 +4113,7 @@
     "code": "325A",
     "name": "ＴＥＮＴＩＡＬ",
     "market": "グロース市場",
-    "benefit": false
+    "benefit": true
   },
   {
     "code": "3261",
@@ -5397,7 +5397,7 @@
     "code": "369A",
     "name": "エータイ",
     "market": "グロース市場",
-    "benefit": false
+    "benefit": true
   },
   {
     "code": "3708",
@@ -5457,7 +5457,7 @@
     "code": "373A",
     "name": "リップス",
     "market": "グロース市場",
-    "benefit": false
+    "benefit": true
   },
   {
     "code": "3741",
@@ -7287,7 +7287,7 @@
     "code": "428A",
     "name": "サイプレス・ホールディングス",
     "market": "スタンダード市場",
-    "benefit": false
+    "benefit": true
   },
   {
     "code": "4290",
@@ -12489,7 +12489,7 @@
     "code": "6289",
     "name": "技研製作所",
     "market": "プライム市場",
-    "benefit": false
+    "benefit": true
   },
   {
     "code": "6291",
@@ -19371,7 +19371,7 @@
     "code": "8783",
     "name": "ａｂｃ",
     "market": "スタンダード市場",
-    "benefit": false
+    "benefit": true
   },
   {
     "code": "8789",
